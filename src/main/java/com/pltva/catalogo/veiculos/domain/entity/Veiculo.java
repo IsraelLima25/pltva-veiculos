@@ -19,9 +19,11 @@ public class Veiculo {
     private String marca;
     private Instant dataCriacao;
     private Instant dataAtualizacao;
+    private Long versao;
 
     private Veiculo(String id, String placa, String modelo, String ano, StatusVeiculo statusVeiculo,
-                    String cor, BigDecimal preco, String marca, Instant dataCriacao, Instant dataAtualizacao) {
+                    String cor, BigDecimal preco, String marca, Instant dataCriacao, Instant dataAtualizacao,
+                    Long versao) {
 
         validarModelo(modelo);
         validarAno(ano);
@@ -36,19 +38,20 @@ public class Veiculo {
         this.marca = marca;
         this.dataCriacao = dataCriacao;
         this.dataAtualizacao = dataAtualizacao;
+        this.versao = versao;
     }
 
     public static Veiculo novoVeiculo(String placa, String modelo, String ano,
                                       String cor, BigDecimal preco, String marca) {
         return new Veiculo(null, placa, modelo, ano, StatusVeiculo.A_VENDA, cor, preco, marca,
-                Instant.now(), Instant.now());
+                Instant.now(), Instant.now(), null);
     }
 
     public static Veiculo veiculoExistente(
             String id, String placa, String modelo, String ano, StatusVeiculo statusVeiculo, String cor,
-            BigDecimal preco, String marca, Instant dataCriacao, Instant dataAtualizacao) {
+            BigDecimal preco, String marca, Instant dataCriacao, Instant dataAtualizacao, Long versao) {
         return new Veiculo(id, placa, modelo, ano, statusVeiculo, cor, preco, marca,
-                dataCriacao, dataAtualizacao);
+                dataCriacao, dataAtualizacao, versao);
     }
 
     public void atualizar(String placa, String modelo, String ano, StatusVeiculo statusVeiculo, String cor,
@@ -129,6 +132,10 @@ public class Veiculo {
 
     public Instant getDataAtualizacao() {
         return dataAtualizacao;
+    }
+
+    public Long getVersao() {
+        return versao;
     }
 
     private void validarPlaca(String placa) {

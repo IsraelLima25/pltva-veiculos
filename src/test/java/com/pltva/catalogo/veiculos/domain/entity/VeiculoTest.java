@@ -102,7 +102,7 @@ class VeiculoTest {
         var atualizacao = Instant.parse("2026-01-02T10:00:00Z");
 
         var veiculo = Veiculo.veiculoExistente(
-                ID, PLACA, MODELO, ANO, StatusVeiculo.VENDIDO, COR, PRECO, MARCA, criacao, atualizacao);
+                ID, PLACA, MODELO, ANO, StatusVeiculo.VENDIDO, COR, PRECO, MARCA, criacao, atualizacao, 10L);
 
         assertEquals(ID, veiculo.getId());
         assertEquals(PLACA, veiculo.getPlaca());
@@ -123,7 +123,7 @@ class VeiculoTest {
         var thrown = assertThrows(
                 DomainException.class,
                 () -> Veiculo.veiculoExistente(
-                        ID, "invalida", MODELO, ANO, StatusVeiculo.A_VENDA, COR, PRECO, MARCA, agora, agora));
+                        ID, "invalida", MODELO, ANO, StatusVeiculo.A_VENDA, COR, PRECO, MARCA, agora, agora, 10L));
 
         assertEquals(MSG_PLACA, thrown.getMessage());
     }
@@ -146,7 +146,7 @@ class VeiculoTest {
         var antigo = Instant.parse("2026-01-02T10:00:00Z");
         var futuro = Instant.now().plus(1L, ChronoUnit.HOURS);
         var veiculo = Veiculo.veiculoExistente(
-                ID, PLACA, MODELO, ANO, StatusVeiculo.A_VENDA, COR, PRECO, MARCA, antigo, antigo);
+                ID, PLACA, MODELO, ANO, StatusVeiculo.A_VENDA, COR, PRECO, MARCA, antigo, antigo, 10L);
 
         veiculo.atualizar(PLACA_NOVA, MODELO_NOVO, ANO_NOVO, StatusVeiculo.A_VENDA,
                 COR, PRECO, MARCA, antigo, futuro);

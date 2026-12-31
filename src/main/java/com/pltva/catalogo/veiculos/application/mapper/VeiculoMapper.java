@@ -1,5 +1,6 @@
 package com.pltva.catalogo.veiculos.application.mapper;
 
+import com.pltva.catalogo.veiculos.application.dto.AtualizarVeiculoResponse;
 import com.pltva.catalogo.veiculos.application.dto.CadastrarVeiculoResponse;
 import com.pltva.catalogo.veiculos.domain.entity.Veiculo;
 import com.pltva.catalogo.veiculos.infra.database.documents.VeiculoDocument;
@@ -32,7 +33,8 @@ public class VeiculoMapper {
                 documento.getPreco(),
                 documento.getMarca(),
                 documento.getDataCriacao(),
-                documento.getDataAtualizacao()
+                documento.getDataAtualizacao(),
+                documento.getVersao()
         );
     }
 
@@ -46,7 +48,22 @@ public class VeiculoMapper {
                 veiculo.getMarca(),
                 veiculo.getStatusVeiculo(),
                 veiculo.getDataCriacao(),
-                veiculo.getDataAtualizacao()
+                veiculo.getDataAtualizacao(),
+                veiculo.getVersao()
+        );
+    }
+
+    public AtualizarVeiculoResponse toAtualizarVeiculoResponse(Veiculo veiculoAtualizado) {
+        return new AtualizarVeiculoResponse(
+                veiculoAtualizado.getPlaca(),
+                veiculoAtualizado.getModelo(),
+                veiculoAtualizado.getAno(),
+                veiculoAtualizado.getCor(),
+                veiculoAtualizado.getPreco(),
+                veiculoAtualizado.getMarca(),
+                veiculoAtualizado.getStatusVeiculo(),
+                veiculoAtualizado.getDataCriacao(),
+                veiculoAtualizado.getDataAtualizacao()
         );
     }
 }

@@ -1,8 +1,10 @@
-name: PR - Build e testes unitários
+name: PR e push - Build e testes unitários
 
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main, develop]
 
 permissions:
   contents: read
@@ -22,8 +24,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build sem testes
-        run: mvn -B package -DskipTests -Dspotless.apply.skip=true
+      - name: Build
+        run: mvn -B package -DskipTests
 
-      - name: Testes unitários
-        run: mvn -B test -Dspotless.apply.skip=true
+      - name: Unit Tests and coverage (mín. 80%)
+        run: mvn -B test

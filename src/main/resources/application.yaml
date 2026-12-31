@@ -1,3 +1,14 @@
 spring:
   application:
     name: veiculos
+
+  data:
+    mongodb:
+      host: ${MONGO_HOST:localhost}
+      port: ${MONGO_PORT:27018}
+      database: ${MONGO_DATABASE:catalogo_veiculos}
+      username: ${MONGO_USERNAME}
+      password: ${MONGO_PASSWORD}
+      authentication-database: admin
+app:
+  version: 1.0.0-SNAPSHOT

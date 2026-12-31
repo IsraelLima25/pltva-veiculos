@@ -4,6 +4,7 @@ import com.pltva.catalogo.veiculos.domain.enums.StatusVeiculo;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -47,6 +48,10 @@ public class VeiculoDocument {
     @Field("data_atualizacao")
     private Instant dataAtualizacao;
 
+    @Version
+    @Field("versao")
+    private Long versao;
+
     public VeiculoDocument(String id,
                            String placa,
                            String modelo,
@@ -56,7 +61,8 @@ public class VeiculoDocument {
                            String marca,
                            StatusVeiculo statusVeiculo,
                            Instant dataCriacao,
-                           Instant dataAtualizacao) {
+                           Instant dataAtualizacao,
+                           Long versao) {
         this.id = id;
         this.placa = placa;
         this.modelo = modelo;
@@ -67,6 +73,7 @@ public class VeiculoDocument {
         this.statusVeiculo = statusVeiculo;
         this.dataCriacao = dataCriacao;
         this.dataAtualizacao = dataAtualizacao;
+        this.versao = versao;
     }
 
     public VeiculoDocument(String placa,
